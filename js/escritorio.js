@@ -4,7 +4,8 @@ const tools = [
  ['Classroom','classroom.google.com'],['Drive','drive.google.com'],['Docs','docs.google.com/document/'],
  ['Sheets','docs.google.com/spreadsheets/'],['Scratch','scratch.mit.edu'],['Séneca','seneca.juntadeandalucia.es/seneca/'],
  ['Additio','web.additioapp.com'],['Gmail','mail.google.com'],['Tinkercad','www.tinkercad.com'],
- ['Gemini','gemini.google.com'],['ChatGPT','chatgpt.com']
+ ['Gemini','gemini.google.com'],['ChatGPT','chatgpt.com'],
+ ['Web de la asignatura','sites.google.com/iesmai.es/curso20252026/inicio'],['Google Sites','sites.google.com/new'],['GitHub','github.com']
 ];
 const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const prefix = 'escritorio-docente:';
@@ -83,19 +84,39 @@ $('form').onsubmit = e => {
 document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>edit(b.dataset.new));
 document.querySelectorAll('.cancel').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const defaults = {mode:'auto',start:'07:00',end:'20:00'};
+const sevilleZone = {timeZone:'Europe/Madrid'};
+const solarDate = new Intl.DateTimeFormat('sv-SE', sevilleZone);
+const solarClock = new Intl.DateTimeFormat('es-ES', {...sevilleZone, hour:'2-digit', minute:'2-digit'});
+let solarDay, sun;
+function isDaylight(now) {
+ const day = solarDate.format(now);
+ if (day !== solarDay) {
+  sun = SunCalc.getTimes(new Date(day + 'T12:00:00Z'), 37.3891, -5.9845);
+  solarDay = day;
+  $('solarInfo').textContent = 'Hoy en Sevilla · Amanecer ' + solarClock.format(sun.sunrise) + ' · Atardecer ' + solarClock.format(sun.sunset);
+ }
+ return now >= sun.sunrise && now < sun.sunset;
+}
 let previousDay;
 function tick() {
  const now = new Date(), prefs = read('appearance',defaults);
  const time = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  const light = prefs.start < prefs.end ? time >= prefs.start && time < prefs.end : time >= prefs.start || time < prefs.end;
- document.documentElement.dataset.theme = prefs.mode === 'auto' ? (light ? 'light':'dark') : prefs.mode;
- $('theme').value = prefs.mode; $('clock').textContent = formatClock.format(now);
+ const daylight = isDaylight(now);
+ const effectiveLight = prefs.mode === 'auto' ? daylight : light;
+ document.documentElement.dataset.theme = ['auto','manual'].includes(prefs.mode) ? (effectiveLight ? 'light':'dark') : prefs.mode;
+ if ($('theme').value !== prefs.mode) $('theme').value = prefs.mode;
+ $('theme').title = $('theme').selectedOptions[0]?.title || 'Apariencia';
+ $('clock').textContent = formatClock.format(now);
  if (previousDay !== today()) { previousDay = today(); render('tasks'); render('dates'); }
 }
-$('theme').onchange = () => { write('appearance',{...read('appearance',defaults),mode:$('theme').value}); tick(); };
+$('theme').onchange = () => {
+ write('appearance', {...read('appearance', defaults), mode:$('theme').value});
+ tick();
+};
 $('settings').onclick = () => {const p = read('appearance',defaults); $('start').value=p.start; $('end').value=p.end; $('schedule').showModal();};
 $('hours').onsubmit = e => { e.preventDefault(); if ($('start').value === $('end').value) { alert('Elige dos horas distintas.'); return; }
- if (write('appearance',{...read('appearance',defaults),start:$('start').value,end:$('end').value})) { $('schedule').close(); tick(); }
+ if (write('appearance',{...read('appearance',defaults),mode:'manual',start:$('start').value,end:$('end').value})) { $('schedule').close(); tick(); }
 };
 window.addEventListener('storage',()=>{render('tasks');render('dates');tick();});
 apps(); tick(); setInterval(tick,1000);

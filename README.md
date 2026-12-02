@@ -1,49 +1,49 @@
 # Mi escritorio docente
 
-Página de inicio de Jesús Crespo Ruiz para el trabajo diario en el IES María Inmaculada. Reúne las herramientas de clase, las tareas pendientes y las fechas importantes en una web estática hecha con HTML, CSS y JavaScript.
+**Versión v0.1.0-dev.6 · 2 de diciembre de 2026**
+
+Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne las herramientas de clase, la agenda y las cuentas atrás en una web estática de HTML, CSS y JavaScript.
+
+[Abrir el escritorio docente](https://escritorio-docente-jesus.jcrespor.chatgpt.site)
 
 ## Uso diario
 
-- **Accesos rápidos.** El buscador filtra Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini y ChatGPT. Cada acceso se abre en una pestaña nueva.
-- **Agenda y pendientes.** Pulsa **Añadir tarea**, escribe el nombre y, si lo necesitas, indica una fecha límite. Marca la casilla para tachar la tarea o desmárcala para recuperarla. Puedes editarla o eliminarla.
-- **Cuentas atrás.** Pulsa **Añadir fecha** para registrar un hito, como la entrega de notas. El panel calcula los días restantes y muestra **Hoy** cuando llega la fecha.
-- **Apariencia.** El selector permite elegir tema claro, oscuro o automático. El engranaje permite ajustar el horario automático, inicialmente claro de 07:00 a 20:00. La cabecera muestra la fecha y la hora del dispositivo.
+- **Abrir una herramienta.** Escribe su nombre en el filtro o pulsa su icono. Los 14 accesos son Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini, ChatGPT, Web de la asignatura, Google Sites y GitHub.
+- **Buscar en Google.** El segundo campo abre los resultados en otra pestaña al pulsar Intro.
+- **Organizar tareas.** En «Agenda y pendientes», añade un nombre y, si procede, una fecha límite. Puedes tachar una tarea, reabrirla, editarla o eliminarla.
+- **Seguir una fecha.** En «Cuentas atrás», introduce el nombre del hito y su fecha. El escritorio calcula los días restantes.
+- **Cambiar la iluminación.** Pulsa el emoji de la cabecera. 🌅 sigue el amanecer y el atardecer en Sevilla, 🕒 utiliza tu horario personalizado, ☀️ activa el modo claro y 🌙 el oscuro. El engranaje permite consultar las horas solares y editar el horario manual.
 
-Las tareas, las cuentas atrás y las preferencias se guardan en el almacenamiento local del navegador (`localStorage`). Para recuperarlas, abre el escritorio desde la misma dirección y el mismo perfil. Cada dispositivo conserva sus propios datos. Al borrar los datos del sitio se eliminan también los registros guardados.
+Las tareas, las fechas y la apariencia se guardan en el almacenamiento local del navegador. Se recuperan al volver con el mismo perfil al mismo sitio. Cada dispositivo guarda sus propios datos.
 
-## Estructura del proyecto
+## Archivos
 
-| Ruta | Contenido |
+| Ruta | Función |
 | --- | --- |
-| `index.html` | Página principal, formularios y versión visible en la esquina inferior derecha |
-| `css/estilos.css` | Distribución adaptable y temas claro y oscuro |
-| `js/escritorio.js` | Accesos, búsqueda, agenda, cuentas atrás, reloj y persistencia |
-| `img/` | Iconos PNG de las herramientas |
-| `README.md` | Documentación del proyecto |
+| `index.html` | Estructura, formularios y versión del pie de página |
+| `css/estilos.css` | Distribución adaptable, cabecera y temas |
+| `js/escritorio.js` | Accesos rápidos, filtro, agenda, persistencia y apariencia |
+| `js/vendor/` | SunCalc y su licencia para el cálculo solar |
+| `img/` | Iconos de las herramientas y logo docente |
+| `README.md` | Guía de uso e historial de revisiones |
 
-## Probar en local
+## Probar y publicar
 
-Desde la carpeta que contiene `index.html`, ejecuta:
+Para probar en Ubuntu, descomprime el ZIP, abre una terminal en la carpeta de `index.html` y ejecuta `python3 -m http.server 8000 --bind 127.0.0.1`. Abre [el escritorio local](http://127.0.0.1:8000).
 
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+Para publicar en GitHub Pages, sube el contenido del ZIP a la raíz del repositorio. En **Settings → Pages**, elige **Deploy from a branch**, selecciona **main** y **/ (root)** y guarda. Para actualizar una publicación existente, sube los archivos de la nueva revisión a esa misma rama.
 
-Abre [el escritorio local](http://127.0.0.1:8000). Para detener el servidor, pulsa **Ctrl+C**.
+## Historial
 
-## Publicar en GitHub Pages
+| Versión | Cambios |
+| --- | --- |
+| v0.1.0-dev.6 | Selector compacto que muestra el emoji activo. Nuevo acceso a GitHub. |
+| v0.1.0-dev.5 | Logo personal en la cabecera y selección de iluminación mediante emojis. |
+| v0.1.0-dev.4 | Modo automático según el amanecer y el atardecer en Sevilla. |
+| v0.1.0-dev.3 | Accesos a la web de la asignatura y a Google Sites. |
+| v0.1.0-dev.2 | Barra de búsqueda de Google. |
+| v0.1.0-dev.1 | Primera versión con once herramientas, agenda, cuentas atrás y temas. |
 
-1. Descomprime el ZIP y abre la carpeta `docente`.
-2. Sube `index.html`, `css/`, `js/`, `img/` y este `README.md` a la raíz del repositorio. Confirma los archivos en la rama `main`.
-3. Abre **Settings → Pages**. En **Build and deployment**, selecciona **Deploy from a branch**, elige **main** y **/ (root)** y pulsa **Save**.
-4. Cuando termine la publicación, pulsa **Visit site**. Los cambios posteriores que subas a `main` se publicarán desde la misma carpeta.
+## Mantenimiento del README
 
-## Añadir una herramienta
-
-En `js/escritorio.js`, añade una entrada al array `tools`. Por ejemplo, para incorporar Canva, añade `['Canva', 'www.canva.com']` después de la entrada anterior, separándolas con una coma. El código añade `https://` automáticamente.
-
-Guarda su icono en `img/canva.png`. El nombre del archivo se obtiene de la etiqueta en minúsculas y sin tildes. La herramienta aparecerá en el panel y en los resultados del buscador.
-
-## Versión
-
-`v0.1.0-dev.1` identifica la primera versión de desarrollo siguiendo el versionado semántico. La etiqueta visible se encuentra en el elemento `footer` de `index.html`.
+En cada versión o revisión, actualizar este archivo con la versión, la fecha y una entrada en el historial. Revisar las instrucciones si cambia el uso o el despliegue. Antes de entregar el ZIP, comprobar que el README y el pie de página muestran la misma versión y que el paquete contiene ambos archivos en la raíz.
