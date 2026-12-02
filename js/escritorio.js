@@ -50,17 +50,18 @@ function edit(key, item = {}) {
  $('dateLabel').firstChild.textContent = required ? 'Fecha objetivo' : 'Fecha límite (opcional)';
  $('editor').showModal(); $('name').focus();
 }
-function render(key) {
+function render(key, changedTask) {
  const list = $(key); list.replaceChildren();
  const items = read(key,[]).sort((a,b) => Number(!!a.done)-Number(!!b.done) || (a.date || '9999').localeCompare(b.date || '9999'));
  if (!items.length) list.append(node('p',key === 'tasks' ? 'Añade tu primera tarea.' : 'Añade una fecha para ver cuántos días quedan.','empty'));
  for (const item of items) {
   const row = node('div','','row'); const caption = node('div',item.name,'caption');
   if (key === 'tasks') {
+   if (item.id === changedTask) row.classList.add('task-updated');
    const check = document.createElement('input'); check.type = 'checkbox'; check.checked = !!item.done;
    check.setAttribute('aria-label','Completar ' + item.name);
-   check.onchange = () => { write(key,read(key,[]).map(t => t.id === item.id ? {...t,done:check.checked} : t)); render(key); };
-   row.append(check); if (item.done) caption.classList.add('done');
+   check.onchange = () => { write(key,read(key,[]).map(t => t.id === item.id ? {...t,done:check.checked} : t)); render(key, item.id); };
+   row.append(check); if (item.id === changedTask) requestAnimationFrame(() => check.focus({preventScroll:true})); if (item.done) caption.classList.add('done');
   }
   row.append(caption);
   if (item.date) {

@@ -1,6 +1,6 @@
 # Mi escritorio docente
 
-**Versión v0.1.0-dev.6 · 2 de diciembre de 2026**
+**Versión v0.1.0-dev.10 · 2 de diciembre de 2026**
 
 Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne las herramientas de clase, la agenda y las cuentas atrás en una web estática de HTML, CSS y JavaScript.
 
@@ -8,8 +8,8 @@ Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne la
 
 ## Uso diario
 
-- **Abrir una herramienta.** Escribe su nombre en el filtro o pulsa su icono. Los 14 accesos son Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini, ChatGPT, Web de la asignatura, Google Sites y GitHub.
-- **Buscar en Google.** El segundo campo abre los resultados en otra pestaña al pulsar Intro.
+- **Abrir una herramienta.** Escribe su nombre en el filtro de «Accesos rápidos» o pulsa su icono. Los 14 accesos son Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini, ChatGPT, Web de la asignatura, Google Sites y GitHub.
+- **Buscar en Google.** La barra principal abre los resultados en otra pestaña al pulsar Intro.
 - **Organizar tareas.** En «Agenda y pendientes», añade un nombre y, si procede, una fecha límite. Puedes tachar una tarea, reabrirla, editarla o eliminarla.
 - **Seguir una fecha.** En «Cuentas atrás», introduce el nombre del hito y su fecha. El escritorio calcula los días restantes.
 - **Cambiar la iluminación.** Pulsa el emoji de la cabecera. 🌅 sigue el amanecer y el atardecer en Sevilla, 🕒 utiliza tu horario personalizado, ☀️ activa el modo claro y 🌙 el oscuro. El engranaje permite consultar las horas solares y editar el horario manual.
@@ -37,6 +37,10 @@ Para publicar en GitHub Pages, sube el contenido del ZIP a la raíz del reposito
 
 | Versión | Cambios |
 | --- | --- |
+| v0.1.0-dev.10 | Diseño inspirado en [Material 3 Expressive](https://design.google/library/expressive-material-design-google-research), con superficies tonales y jerarquía visual para buscar, guardar y editar. |
+| v0.1.0-dev.9 | Tamaño y peso de los días restantes reducidos para destacar el nombre del evento. |
+| v0.1.0-dev.8 | Hover más sutil en los accesos rápidos, con un ligero cambio de fondo y foco de teclado visible. |
+| v0.1.0-dev.7 | Diseño modular adaptable, búsqueda principal de Google, filtro dentro de accesos rápidos, cabecera translúcida y confirmación visual de tareas. |
 | v0.1.0-dev.6 | Selector compacto que muestra el emoji activo. Nuevo acceso a GitHub. |
 | v0.1.0-dev.5 | Logo personal en la cabecera y selección de iluminación mediante emojis. |
 | v0.1.0-dev.4 | Modo automático según el amanecer y el atardecer en Sevilla. |

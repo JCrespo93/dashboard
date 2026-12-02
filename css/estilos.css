@@ -16,3 +16,53 @@
 .logo img {transform:scale(1.38)}
 #theme {font-size:1.15rem; padding:.25rem; cursor:pointer; border-color:transparent; background:var(--panel)}
 #theme:hover {background:var(--soft)}
+
+/* Escritorio modular */
+header {position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--panel) 91%,transparent);backdrop-filter:blur(14px)}
+main {max-width:1380px}
+.intro {margin:clamp(1.3rem,3vw,2.6rem) 0 1rem}
+.google-search {padding:.4rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 4px 16px #3015420c}
+.google-search input {border:none;background:transparent;padding:.65rem 1rem;font-size:1.08rem}
+.google-search button {background:var(--accent);color:var(--panel);padding-inline:1.5rem;font-weight:650}
+.columns {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+section {box-shadow:0 4px 20px #30154209}
+#search {width:min(100%,14rem);background:var(--bg)}
+#apps a {border:1px solid var(--line);background:var(--bg);text-align:center;padding:.5rem}
+@media (hover: hover) {
+  #apps a:hover {background:color-mix(in srgb, var(--bg) 95%, var(--accent))}
+}
+@media (prefers-reduced-motion: no-preference) {
+  #apps a {transition:background-color 140ms ease-out}
+}
+#apps a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+#dates .row {display:grid;grid-template-columns:auto 1fr auto;gap:.45rem}
+#dates .caption {grid-column:1/3;min-width:0}
+#dates .badge {grid-column:3;font-size:.9375rem;font-weight:550;font-variant-numeric:tabular-nums}
+#dates .row button {justify-self:start}
+input[type=checkbox] {accent-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference) {
+ .task-updated {animation:task-feedback .45s ease-out}
+ @keyframes task-feedback {from{background:var(--soft);transform:translateY(-4px)}to{background:transparent;transform:translateY(0)}}
+}
+@media(max-width:800px){.columns{grid-template-columns:1fr}header{position:static}}
+
+/* Material 3: superficies tonales y jerarquía de acciones */
+:root {
+  --surface-tonal: color-mix(in srgb, var(--panel) 95%, var(--accent));
+  --on-primary: var(--panel);
+}
+section, dialog {border-radius:1.5rem}
+section {background:var(--surface-tonal);box-shadow:none}
+h2 {font-weight:650;letter-spacing:-.025em}
+.google-search {border-radius:2rem;background:var(--surface-tonal);box-shadow:none}
+.google-search button, .bar button, .actions button {border-radius:2rem;min-height:2.5rem;padding-inline:1.1rem}
+.bar button {background:var(--soft);border-color:transparent;font-weight:600}
+.actions button[type=submit], .actions button:last-child {background:var(--accent);color:var(--on-primary)}
+.row button {border-color:transparent;background:transparent;font-size:.9rem}
+.row button:hover {background:var(--soft)}
+#search {border-radius:1.5rem;padding-inline:1rem}
+#apps a {border-radius:1rem}
+@media (prefers-reduced-motion:no-preference) {
+ .bar button:active, .google-search button:active {transform:scale(.98)}
+ .bar button, .google-search button {transition:transform 100ms ease-out}
+}
