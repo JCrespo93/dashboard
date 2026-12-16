@@ -1,6 +1,6 @@
 # Mi escritorio docente
 
-**Versión v0.1.0-dev.10 · 2 de diciembre de 2026**
+**Versión v0.1.0-dev.11 · 16 de diciembre de 2026**
 
 Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne las herramientas de clase, la agenda y las cuentas atrás en una web estática de HTML, CSS y JavaScript.
 
@@ -8,9 +8,10 @@ Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne la
 
 ## Uso diario
 
-- **Abrir una herramienta.** Escribe su nombre en el filtro de «Accesos rápidos» o pulsa su icono. Los 14 accesos son Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini, ChatGPT, Web de la asignatura, Google Sites y GitHub.
+- **Saludo según la hora.** El encabezado adapta el saludo a Jesús según la franja horaria: *Buenos días, Jesús* desde las 07:00, *Buenas tardes, Jesús* desde las 12:00 y *Buenas noches, Jesús* desde las 20:00.
+- **Abrir una herramienta.** Escribe su nombre en el filtro de «Accesos rápidos» o pulsa su icono. Los 15 accesos son Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini, ChatGPT, Web de la asignatura, Google Sites y GitHub.
 - **Buscar en Google.** La barra principal abre los resultados en otra pestaña al pulsar Intro.
-- **Organizar tareas.** En «Agenda y pendientes», añade un nombre y, si procede, una fecha límite. Puedes tachar una tarea, reabrirla, editarla o eliminarla.
+- **Organizar tareas.** En «Agenda y pendientes», añade un nombre y, si procede, una fecha límite. Puedes marcar tareas con su casilla para completarlas y seleccionarlas, editarlas, eliminarlas de una en una, borrar las seleccionadas con «Borrar seleccionadas» o vaciar toda la lista con «Borrar todo».
 - **Seguir una fecha.** En «Cuentas atrás», introduce el nombre del hito y su fecha. El escritorio calcula los días restantes.
 - **Cambiar la iluminación.** Pulsa el emoji de la cabecera. 🌅 sigue el amanecer y el atardecer en Sevilla, 🕒 utiliza tu horario personalizado, ☀️ activa el modo claro y 🌙 el oscuro. El engranaje permite consultar las horas solares y editar el horario manual.
 
@@ -20,9 +21,9 @@ Las tareas, las fechas y la apariencia se guardan en el almacenamiento local del
 
 | Ruta | Función |
 | --- | --- |
-| `index.html` | Estructura, formularios y versión del pie de página |
-| `css/estilos.css` | Distribución adaptable, cabecera y temas |
-| `js/escritorio.js` | Accesos rápidos, filtro, agenda, persistencia y apariencia |
+| `index.html` | Estructura, formularios, botones de gestión de tareas y versión del pie de página |
+| `css/estilos.css` | Distribución adaptable, cabecera, temas y estados de controles |
+| `js/escritorio.js` | Saludo horario, accesos rápidos, filtro, agenda, borrado múltiple/total, persistencia y apariencia |
 | `js/vendor/` | SunCalc y su licencia para el cálculo solar |
 | `img/` | Iconos de las herramientas y logo docente |
 | `README.md` | Guía de uso e historial de revisiones |
@@ -37,6 +38,7 @@ Para publicar en GitHub Pages, sube el contenido del ZIP a la raíz del reposito
 
 | Versión | Cambios |
 | --- | --- |
+| v0.1.0-dev.11 | Saludo dinámico (*Buenos días, Jesús*, *Buenas tardes, Jesús* y *Buenas noches, Jesús* según tramos de 07:00, 12:00 y 20:00), botones «Borrar seleccionadas» y «Borrar todo» en «Agenda y pendientes», y comentarios descriptivos en el código. |
 | v0.1.0-dev.10 | Diseño inspirado en [Material 3 Expressive](https://design.google/library/expressive-material-design-google-research), con superficies tonales y jerarquía visual para buscar, guardar y editar. |
 | v0.1.0-dev.9 | Tamaño y peso de los días restantes reducidos para destacar el nombre del evento. |
 | v0.1.0-dev.8 | Hover más sutil en los accesos rápidos, con un ligero cambio de fondo y foco de teclado visible. |

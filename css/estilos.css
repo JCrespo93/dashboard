@@ -1,68 +1,513 @@
-:root{color-scheme:light;--bg:#f6f4fa;--panel:#fff;--ink:#281e38;--muted:#665d73;--line:#ded8e8;--accent:#674297;--soft:#eee8f7}
-:root[data-theme=dark]{color-scheme:dark;--bg:#18131e;--panel:#251d2c;--ink:#f7efff;--muted:#c0b3ce;--line:#493954;--accent:#d9b8ff;--soft:#392c46}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Inter,system-ui,sans-serif}header,main{padding:1rem clamp(1rem,5vw,5rem)}header,.bar,.intro,.actions,.row{display:flex;align-items:center;gap:.7rem}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}header time{margin-left:auto;color:var(--muted)}main{max-width:1550px;margin:auto;padding-bottom:4rem}.intro{justify-content:space-between;margin:1.75rem 0}.intro input{width:min(42%,26rem)}small,.empty{color:var(--muted)}h1,h2{margin:0;letter-spacing:-.04em}h1{font-size:clamp(2rem,4vw,3.8rem)}h2{font-size:1.35rem}.columns{display:grid;grid-template-columns:1.3fr 1fr;gap:1rem}section,dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:1.15rem;padding:1.4rem}section{margin-bottom:1rem}.bar{justify-content:space-between;flex-wrap:wrap}#apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:.5rem;margin-top:1rem}a{color:inherit;text-decoration:none;display:grid;justify-items:center;align-content:center;gap:.5rem;min-height:90px;font-weight:600;border-radius:.75rem}a:hover,button:hover{background:var(--soft)}a img{width:34px;height:34px;object-fit:contain}button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:.55rem;padding:.45rem .7rem}button,select{cursor:pointer}button{color:var(--accent)}.row{padding:.75rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.caption{flex:1;min-width:8rem;overflow-wrap:anywhere}.caption small{display:block}.done{text-decoration:line-through;color:var(--muted)}.badge{background:var(--soft);padding:.2rem .55rem;border-radius:.45rem;color:var(--accent)}footer{position:fixed;right:.8rem;bottom:.4rem;font:0.8rem monospace;color:var(--muted);background:var(--bg);padding:.2rem}.actions{justify-content:flex-end;margin-top:1rem}dialog{width:min(92vw,26rem)}dialog::backdrop{background:#1b102c80}dialog label{display:grid;gap:.3rem;margin-top:1rem}:focus-visible{outline:3px solid var(--accent)}@media(max-width:800px){.columns{grid-template-columns:1fr}header time{margin-left:0}.intro{flex-wrap:wrap}.intro input{width:100%}}
+/* ==========================================================================
+   VARIABLES DE TEMA (CLARO POR DEFECTO Y OSCURO CON [data-theme="dark"])
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg: #f6f4fa;
+  --panel: #fff;
+  --ink: #281e38;
+  --muted: #665d73;
+  --line: #ded8e8;
+  --accent: #674297;
+  --soft: #eee8f7;
+}
 
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #18131e;
+  --panel: #251d2c;
+  --ink: #f7efff;
+  --muted: #c0b3ce;
+  --line: #493954;
+  --accent: #d9b8ff;
+  --soft: #392c46;
+}
+
+/* ==========================================================================
+   ESTILOS BASE Y ESTRUCTURA GENERAL
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.5 Inter, system-ui, sans-serif;
+}
+
+header, main {
+  padding: 1rem clamp(1rem, 5vw, 5rem);
+}
+
+header, .bar, .intro, .actions, .row {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+header time {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+main {
+  max-width: 1550px;
+  margin: auto;
+  padding-bottom: 4rem;
+}
+
+.intro {
+  justify-content: space-between;
+  margin: 1.75rem 0;
+}
+
+.intro input {
+  width: min(42%, 26rem);
+}
+
+small, .empty {
+  color: var(--muted);
+}
+
+h1, h2 {
+  margin: 0;
+  letter-spacing: -.04em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1rem;
+}
+
+section, dialog {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  padding: 1.4rem;
+}
+
+section {
+  margin-bottom: 1rem;
+}
+
+.bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   ACCESOS RÁPIDOS Y CONTROLES DE FORMULARIO
+   ========================================================================== */
+#apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .5rem;
+  min-height: 90px;
+  font-weight: 600;
+  border-radius: .75rem;
+}
+
+a:hover, button:hover {
+  background: var(--soft);
+}
+
+a img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  padding: .45rem .7rem;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+button {
+  color: var(--accent);
+}
+
+/* Botones deshabilitados (por ejemplo, cuando no hay tareas seleccionadas o la lista está vacía) */
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  background: var(--soft);
+}
+
+/* ==========================================================================
+   LISTAS DE TAREAS Y CUENTAS ATRÁS, PIE Y MODALES
+   ========================================================================== */
+.row {
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.caption {
+  flex: 1;
+  min-width: 8rem;
+  overflow-wrap: anywhere;
+}
+
+.caption small {
+  display: block;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.badge {
+  background: var(--soft);
+  padding: .2rem .55rem;
+  border-radius: .45rem;
+  color: var(--accent);
+}
+
+footer {
+  position: fixed;
+  right: .8rem;
+  bottom: .4rem;
+  font: 0.8rem monospace;
+  color: var(--muted);
+  background: var(--bg);
+  padding: .2rem;
+}
+
+.actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+dialog .actions {
+  margin-top: 1rem;
+}
+
+dialog {
+  width: min(92vw, 26rem);
+}
+
+dialog::backdrop {
+  background: #1b102c80;
+}
+
+dialog label {
+  display: grid;
+  gap: .3rem;
+  margin-top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  header time {
+    margin-left: 0;
+  }
+
+  .intro {
+    flex-wrap: wrap;
+  }
+
+  .intro input {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   BARRA DE BÚSQUEDA DE GOOGLE, MARCA Y SELECTOR DE TEMA
+   ========================================================================== */
 .google-search {
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
   margin-bottom: 1.5rem;
 }
-.google-search input { flex: 1 1 14rem; min-width: 0; }
-.google-search button { background: var(--soft); }
 
-.brand {display:inline-flex;align-items:center;gap:.45rem}
-.logo {display:inline-flex;width:48px;height:48px;overflow:hidden;border-radius:.7rem}
-.logo img {transform:scale(1.38)}
-#theme {font-size:1.15rem; padding:.25rem; cursor:pointer; border-color:transparent; background:var(--panel)}
-#theme:hover {background:var(--soft)}
+.google-search input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
 
-/* Escritorio modular */
-header {position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--panel) 91%,transparent);backdrop-filter:blur(14px)}
-main {max-width:1380px}
-.intro {margin:clamp(1.3rem,3vw,2.6rem) 0 1rem}
-.google-search {padding:.4rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 4px 16px #3015420c}
-.google-search input {border:none;background:transparent;padding:.65rem 1rem;font-size:1.08rem}
-.google-search button {background:var(--accent);color:var(--panel);padding-inline:1.5rem;font-weight:650}
-.columns {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
-section {box-shadow:0 4px 20px #30154209}
-#search {width:min(100%,14rem);background:var(--bg)}
-#apps a {border:1px solid var(--line);background:var(--bg);text-align:center;padding:.5rem}
+.google-search button {
+  background: var(--soft);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.logo {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: .7rem;
+}
+
+.logo img {
+  transform: scale(1.38);
+}
+
+#theme {
+  font-size: 1.15rem;
+  padding: .25rem;
+  cursor: pointer;
+  border-color: transparent;
+  background: var(--panel);
+}
+
+#theme:hover {
+  background: var(--soft);
+}
+
+/* ==========================================================================
+   ESCRITORIO MODULAR Y DETALLES DE INTERACCIÓN
+   ========================================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--panel) 91%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+main {
+  max-width: 1380px;
+}
+
+.intro {
+  margin: clamp(1.3rem, 3vw, 2.6rem) 0 1rem;
+}
+
+.google-search {
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow: 0 4px 16px #3015420c;
+}
+
+.google-search input {
+  border: none;
+  background: transparent;
+  padding: .65rem 1rem;
+  font-size: 1.08rem;
+}
+
+.google-search button {
+  background: var(--accent);
+  color: var(--panel);
+  padding-inline: 1.5rem;
+  font-weight: 650;
+}
+
+.columns {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+section {
+  box-shadow: 0 4px 20px #30154209;
+}
+
+#search {
+  width: min(100%, 14rem);
+  background: var(--bg);
+}
+
+#apps a {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+  padding: .5rem;
+}
+
 @media (hover: hover) {
-  #apps a:hover {background:color-mix(in srgb, var(--bg) 95%, var(--accent))}
+  #apps a:hover {
+    background: color-mix(in srgb, var(--bg) 95%, var(--accent));
+  }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #apps a {transition:background-color 140ms ease-out}
-}
-#apps a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
-#dates .row {display:grid;grid-template-columns:auto 1fr auto;gap:.45rem}
-#dates .caption {grid-column:1/3;min-width:0}
-#dates .badge {grid-column:3;font-size:.9375rem;font-weight:550;font-variant-numeric:tabular-nums}
-#dates .row button {justify-self:start}
-input[type=checkbox] {accent-color:var(--accent)}
-@media(prefers-reduced-motion:no-preference) {
- .task-updated {animation:task-feedback .45s ease-out}
- @keyframes task-feedback {from{background:var(--soft);transform:translateY(-4px)}to{background:transparent;transform:translateY(0)}}
-}
-@media(max-width:800px){.columns{grid-template-columns:1fr}header{position:static}}
 
-/* Material 3: superficies tonales y jerarquía de acciones */
+@media (prefers-reduced-motion: no-preference) {
+  #apps a {
+    transition: background-color 140ms ease-out;
+  }
+}
+
+#apps a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#dates .row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .45rem;
+}
+
+#dates .caption {
+  grid-column: 1/3;
+  min-width: 0;
+}
+
+#dates .badge {
+  grid-column: 3;
+  font-size: .9375rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+#dates .row button {
+  justify-self: start;
+}
+
+input[type=checkbox] {
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .task-updated {
+    animation: task-feedback .45s ease-out;
+  }
+
+  @keyframes task-feedback {
+    from {
+      background: var(--soft);
+      transform: translateY(-4px);
+    }
+    to {
+      background: transparent;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   SUPERFICIES TONALES Y JERARQUÍA DE ACCIONES (MATERIAL 3)
+   ========================================================================== */
 :root {
   --surface-tonal: color-mix(in srgb, var(--panel) 95%, var(--accent));
   --on-primary: var(--panel);
 }
-section, dialog {border-radius:1.5rem}
-section {background:var(--surface-tonal);box-shadow:none}
-h2 {font-weight:650;letter-spacing:-.025em}
-.google-search {border-radius:2rem;background:var(--surface-tonal);box-shadow:none}
-.google-search button, .bar button, .actions button {border-radius:2rem;min-height:2.5rem;padding-inline:1.1rem}
-.bar button {background:var(--soft);border-color:transparent;font-weight:600}
-.actions button[type=submit], .actions button:last-child {background:var(--accent);color:var(--on-primary)}
-.row button {border-color:transparent;background:transparent;font-size:.9rem}
-.row button:hover {background:var(--soft)}
-#search {border-radius:1.5rem;padding-inline:1rem}
-#apps a {border-radius:1rem}
-@media (prefers-reduced-motion:no-preference) {
- .bar button:active, .google-search button:active {transform:scale(.98)}
- .bar button, .google-search button {transition:transform 100ms ease-out}
+
+section, dialog {
+  border-radius: 1.5rem;
+}
+
+section {
+  background: var(--surface-tonal);
+  box-shadow: none;
+}
+
+h2 {
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.google-search {
+  border-radius: 2rem;
+  background: var(--surface-tonal);
+  box-shadow: none;
+}
+
+.google-search button, .bar button, .actions button {
+  border-radius: 2rem;
+  min-height: 2.5rem;
+  padding-inline: 1.1rem;
+}
+
+.bar button {
+  background: var(--soft);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.actions button[type=submit], dialog .actions button:last-child {
+  background: var(--accent);
+  color: var(--on-primary);
+}
+
+.row button {
+  border-color: transparent;
+  background: transparent;
+  font-size: .9rem;
+}
+
+.row button:hover {
+  background: var(--soft);
+}
+
+#search {
+  border-radius: 1.5rem;
+  padding-inline: 1rem;
+}
+
+#apps a {
+  border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar button:active, .google-search button:active {
+    transform: scale(.98);
+  }
+
+  .bar button, .google-search button {
+    transition: transform 100ms ease-out;
+  }
 }
