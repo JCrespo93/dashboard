@@ -11,6 +11,7 @@
 
   <!-- Librería SunCalc para cálculo de amanecer/atardecer y lógica principal en defer -->
   <script defer src="js/vendor/suncalc.js"></script>
+  <script defer src="js/apariencia.js"></script>
   <script defer src="js/escritorio.js"></script>
 </head>
 <body>
@@ -87,11 +88,11 @@
     </section>
 
     <!-- Región de anuncios de estado (por ejemplo, errores de almacenamiento) -->
-    <p id="status" role="status"></p>
+    <p id="storage-status" role="status"></p>
   </main>
 
   <!-- Versión actual del escritorio -->
-  <footer>v0.1.0-dev.14</footer>
+  <footer>v0.1.0-dev.15</footer>
 
   <!-- Diálogo modal para crear o editar tareas y cuentas atrás -->
   <dialog id="editor">
@@ -115,7 +116,7 @@
       <label>Inicio del modo claro<input type="time" required id="start"></label>
       <label>Inicio del modo oscuro<input type="time" required id="end"></label>
       <div class="actions">
-        <button type="button" class="cancel">Cancelar</button>
+        <button type="button" id="cancel-schedule">Cancelar</button>
         <button>Guardar</button>
       </div>
     </form>

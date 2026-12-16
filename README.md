@@ -1,6 +1,6 @@
 # Mi escritorio docente
 
-**Versión v0.1.0-dev.14 · 16 de diciembre de 2026**
+**Versión v0.1.0-dev.15 · 16 de diciembre de 2026**
 
 Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne las herramientas de clase, la agenda, las cuentas atrás y los horarios en una web estática de HTML, CSS y JavaScript.
 
@@ -8,7 +8,7 @@ Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne la
 
 ## Uso diario
 
-- **Consultar los horarios.** Pulsa el icono del escritorio y elige «Mi horario» para ver las clases, guardias y reunión de departamento. En «Correcciones» se muestra el reparto semanal por grupos y la semana de referencia. Cada horario tiene su propia dirección y permite volver al escritorio o pasar al otro horario. En pantallas estrechas, la tabla se desplaza horizontalmente. Las dos páginas siguen el modo claro u oscuro del sistema y están preparadas para imprimir en horizontal.
+- **Consultar los horarios.** Pulsa el icono del escritorio y elige «Mi horario» para ver las clases, guardias y reunión de departamento. En «Correcciones» se muestra el reparto semanal por grupos y la semana de referencia. Cada horario tiene su propia dirección. El desplegable del logo aparece en las tres páginas y permite cambiar de vista. En pantallas estrechas, la tabla se desplaza horizontalmente. Las dos páginas comparten la apariencia del escritorio, con los modos claro, oscuro, solar y manual y están preparadas para imprimir en horizontal.
 - **Saludo según la hora.** El encabezado adapta el saludo a Jesús según la franja horaria: *Buenos días, Jesús* desde las 07:00, *Buenas tardes, Jesús* desde las 12:00 y *Buenas noches, Jesús* desde las 20:00.
 - **Abrir una herramienta.** Escribe su nombre en el filtro de «Accesos rápidos» o pulsa su icono. Los 14 accesos son Classroom, Drive, Docs, Sheets, Scratch, Séneca, Additio, Gmail, Tinkercad, Gemini, ChatGPT, Web de la asignatura, Google Sites y GitHub.
 - **Buscar en Google.** La barra principal abre los resultados en otra pestaña al pulsar Intro.
@@ -25,9 +25,10 @@ Las tareas, las fechas y la apariencia se guardan en el almacenamiento local del
 | `index.html` | Estructura, formularios, botones de gestión de tareas y versión del pie de página |
 | `html/horario_lectivo.html` | Horario semanal de clases, recreo, guardias y reunión de departamento |
 | `html/horario_correcciones.html` | Calendario semanal de correcciones, grupos y reentregas |
-| `css/horarios.css` | Estilos compartidos por ambos horarios, con tema del sistema e impresión |
+| `css/horarios.css` | Tablas, tarjetas por grupo e impresión. Usa las variables de tema de `estilos.css` |
 | `css/estilos.css` | Distribución adaptable, cabecera, temas y estados de controles |
-| `js/escritorio.js` | Saludo horario, accesos rápidos, filtro, agenda, borrado múltiple/total, persistencia y apariencia |
+| `js/escritorio.js` | Saludo horario, accesos rápidos, filtro, agenda y cuentas atrás |
+| `js/apariencia.js` | Reloj, menú y apariencia compartida, con persistencia y cálculo solar |
 | `js/vendor/` | SunCalc y su licencia para el cálculo solar |
 | `img/` | Iconos de las herramientas y logo docente |
 | `README.md` | Guía de uso e historial de revisiones |
@@ -42,6 +43,7 @@ Para publicar en GitHub Pages, sube el contenido del ZIP a la raíz del reposito
 
 | Versión | Cambios |
 | --- | --- |
+| v0.1.0-dev.15 | Cabecera y estilo Material compartidos entre el escritorio y los horarios. La apariencia se sincroniza entre las tres páginas. |
 | v0.1.0-dev.14 | Páginas independientes en `html/`, estilos compartidos en `css/horarios.css`, navegación entre horarios y compatibilidad con los enlaces anteriores. |
 | v0.1.0-dev.13 | Menú desplegable en el icono del escritorio y recreo visible en el horario lectivo. |
 | v0.1.0-dev.12 | Vistas «Mi horario» y «Correcciones», con enlaces directos y tablas semanales. |
