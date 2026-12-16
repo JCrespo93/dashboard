@@ -4,19 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mi horario lectivo</title>
+  <link rel="stylesheet" href="../css/estilos.css">
   <link rel="stylesheet" href="../css/horarios.css">
+  <script defer src="../js/vendor/suncalc.js"></script>
+  <script defer src="../js/apariencia.js"></script>
 </head>
 <body>
-  <main>
-    <nav class="schedule-nav" aria-label="Navegación del escritorio">
-      <a href="../">← Escritorio</a>
-      <a href="horario_lectivo.html" aria-current="page">Mi horario</a>
-      <a href="horario_correcciones.html">Correcciones</a>
-    </nav>
-    <header>
-      <h1 id="titulo">Mi horario lectivo</h1>
-      <p>IES María Inmaculada · Lunes a viernes</p>
-    </header>
+  <header>
+    <div class="brand">
+      <details id="view-menu">
+        <summary aria-label="Abrir navegación del escritorio" title="Abrir navegación">
+          <span class="logo"><img src="../img/logo-docente.webp" width="48" height="48" alt=""></span>
+        </summary>
+        <nav class="view-nav" aria-label="Vistas del escritorio">
+          <a href="../">Escritorio</a>
+          <a href="horario_lectivo.html" aria-current="page">Mi horario</a>
+          <a href="horario_correcciones.html">Correcciones</a>
+        </nav>
+      </details>
+      <strong>Mi escritorio docente</strong>
+    </div>
+    <time id="clock"></time>
+    <select id="theme" aria-label="Apariencia">
+      <option value="auto" aria-label="Amanecer y atardecer de Sevilla" title="Amanecer y atardecer de Sevilla">🌅</option>
+      <option value="manual" aria-label="Horario personalizado" title="Horario personalizado">🕒</option>
+      <option value="light" aria-label="Modo claro" title="Modo claro">☀️</option>
+      <option value="dark" aria-label="Modo oscuro" title="Modo oscuro">🌙</option>
+    </select>
+    <button id="settings" aria-label="Configurar horario">⚙</button>
+  </header>
+  <main class="schedule-page">
+    <div class="intro schedule-intro">
+      <div>
+        <h1 id="titulo">Mi horario lectivo</h1>
+        <p>IES María Inmaculada · Lunes a viernes</p>
+      </div>
+    </div>
     <div class="schedule-scroll" role="region" aria-labelledby="titulo" tabindex="0">
       <table class="schedule-table lective-table" aria-label="Horario lectivo semanal">
           <thead><tr>
@@ -82,6 +105,20 @@
           </tbody>
         </table>
     </div>
+    <p id="storage-status" role="status"></p>
   </main>
+  <dialog id="schedule">
+    <form id="hours">
+      <h2>Apariencia en Sevilla</h2>
+      <p id="solarInfo"></p>
+      <h3>Horario manual</h3>
+      <label>Inicio del modo claro<input type="time" required id="start"></label>
+      <label>Inicio del modo oscuro<input type="time" required id="end"></label>
+      <div class="actions">
+        <button type="button" id="cancel-schedule">Cancelar</button>
+        <button>Guardar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
