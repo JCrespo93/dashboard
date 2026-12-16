@@ -1,6 +1,6 @@
 # Mi escritorio docente
 
-**Versión v0.1.0-dev.15 · 16 de diciembre de 2026**
+**Versión v0.1.0-dev.16 · 16 de diciembre de 2026**
 
 Página de inicio de Jesús Crespo Ruiz para el IES María Inmaculada. Reúne las herramientas de clase, la agenda, las cuentas atrás y los horarios en una web estática de HTML, CSS y JavaScript.
 
@@ -43,6 +43,7 @@ Para publicar en GitHub Pages, sube el contenido del ZIP a la raíz del reposito
 
 | Versión | Cambios |
 | --- | --- |
+| v0.1.0-dev.16 | Versionado de los scripts en cada página para evitar que la caché mezcle la apariencia y el escritorio de revisiones distintas. |
 | v0.1.0-dev.15 | Cabecera y estilo Material compartidos entre el escritorio y los horarios. La apariencia se sincroniza entre las tres páginas. |
 | v0.1.0-dev.14 | Páginas independientes en `html/`, estilos compartidos en `css/horarios.css`, navegación entre horarios y compatibilidad con los enlaces anteriores. |
 | v0.1.0-dev.13 | Menú desplegable en el icono del escritorio y recreo visible en el horario lectivo. |
