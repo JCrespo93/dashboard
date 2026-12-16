@@ -31,58 +31,98 @@
   </header>
 
   <main>
-    <!-- Saludo dinámico según la franja horaria (actualizado desde escritorio.js) -->
-    <div class="intro">
-      <div>
-        <small>IES María Inmaculada</small>
-        <h1 id="greeting">Hola, Jesús</h1>
+    <nav class="view-nav" aria-label="Vistas del escritorio">
+      <a href="#escritorio" aria-current="page">Escritorio</a>
+      <a href="#horario">Mi horario</a>
+      <a href="#correcciones">Correcciones</a>
+    </nav>
+
+    <div id="escritorio" class="view-panel">
+      <!-- Saludo dinámico según la franja horaria (actualizado desde escritorio.js) -->
+      <div class="intro">
+        <div>
+          <small>IES María Inmaculada</small>
+          <h1 id="greeting">Hola, Jesús</h1>
+        </div>
+      </div>
+
+      <!-- Buscador directo de Google en nueva pestaña -->
+      <form class="google-search" role="search" aria-label="Búsqueda en Google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+        <input type="search" name="q" placeholder="Buscar en Google…" aria-label="Buscar en Google" required>
+        <button type="submit">Buscar</button>
+      </form>
+
+      <!-- Dos columnas superiores: accesos rápidos filtrables y cuentas atrás -->
+      <div class="columns">
+        <section>
+          <div class="bar">
+            <h2>Accesos rápidos</h2>
+            <input type="search" id="search" placeholder="Buscar una herramienta…" aria-label="Buscar una herramienta">
+          </div>
+          <div id="apps"></div>
+        </section>
+
+        <section>
+          <div class="bar">
+            <h2>Cuentas atrás</h2>
+            <button data-new="dates">+ Añadir fecha</button>
+          </div>
+          <div id="dates"></div>
+        </section>
+      </div>
+
+      <!-- Sección inferior: agenda y pendientes con acciones para borrar seleccionadas o vaciar todo -->
+      <section>
+        <div class="bar">
+          <h2>Agenda y pendientes</h2>
+          <div class="actions">
+            <button id="delete-selected" type="button">Borrar seleccionadas</button>
+            <button id="clear-tasks" type="button">Borrar todo</button>
+            <button data-new="tasks">+ Añadir tarea</button>
+          </div>
+        </div>
+        <div id="tasks"></div>
+      </section>
+
+      <!-- Región de anuncios de estado (por ejemplo, errores de almacenamiento) -->
+      <p id="status" role="status"></p>
+    </div>
+
+    <div id="horario" class="view-panel" hidden>
+      <h1>Mi horario</h1>
+      <div class="schedule-scroll" role="region" aria-label="Horario lectivo semanal" tabindex="0">
+        <table class="schedule-table lective-table" aria-label="Horario lectivo semanal">
+          <thead><tr><th scope="col">Hora</th><th scope="col">Lunes</th><th scope="col">Martes</th><th scope="col">Miércoles</th><th scope="col">Jueves</th><th scope="col">Viernes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">08:15–09:15</th><td class="schedule-empty"></td><td class="schedule-empty"></td><td><div class="schedule-card" style="--schedule-color: #5279c9"><strong>1.º ESO B-C</strong><span>Informática Básica</span></div></td><td><div class="schedule-card" style="--schedule-color: #c56b54"><strong>2.º BACH A-B-C</strong><span>Informática Universitaria</span></div></td><td><div class="schedule-card" style="--schedule-color: #cf686a"><strong>2.º ESO A-B-C</strong><span>Informática Básica</span></div></td></tr>
+            <tr><th scope="row">09:15–10:15</th><td><div class="schedule-card" style="--schedule-color: #318e99"><strong>4.º ESO A-B-C-D-E</strong><span>Digitalización</span></div></td><td class="schedule-empty"></td><td><div class="schedule-card" style="--schedule-color: #c34c94"><strong>1.º ESO D-E-F</strong><span>Computación y Robótica</span></div></td><td><div class="schedule-card" style="--schedule-color: #bd7845"><strong>3.º ESO E-F-G</strong><span>Computación y Robótica</span></div></td><td><div class="schedule-card" style="--schedule-color: #8b72b5"><strong>1.º ESO A</strong><span>Computación y Robótica</span></div></td></tr>
+            <tr><th scope="row">10:15–11:15</th><td><div class="schedule-card" style="--schedule-color: #c34c94"><strong>1.º ESO D-E-F</strong><span>Computación y Robótica</span></div></td><td class="schedule-empty"></td><td><div class="schedule-card" style="--schedule-color: #cf686a"><strong>2.º ESO A-B-C</strong><span>Informática Básica</span></div></td><td><div class="schedule-card" style="--schedule-color: #799451"><strong>1.º BACH A-B-C</strong><span>Creación Digital y Pensamiento Computacional</span></div></td><td><div class="schedule-card" style="--schedule-color: #5279c9"><strong>1.º ESO B-C</strong><span>Informática Básica</span></div></td></tr>
+            <tr><th scope="row">11:45–12:45</th><td><div class="schedule-card" style="--schedule-color: #379c85"><strong>2.º ESO D-E</strong><span>Informática Básica</span></div></td><td class="schedule-empty"></td><td><div class="schedule-card" style="--schedule-color: #bd7845"><strong>3.º ESO E-F-G</strong><span>Computación y Robótica</span></div></td><td rowspan="2"><div class="schedule-card" style="--schedule-color: #b68c39"><strong>Guardia</strong><span>11:45–13:45</span></div></td><td><div class="schedule-card" style="--schedule-color: #ad5771"><strong>Reunión de departamento</strong></div></td></tr>
+            <tr><th scope="row">12:45–13:45</th><td><div class="schedule-card" style="--schedule-color: #c56b54"><strong>2.º BACH A-B-C</strong><span>Informática Universitaria</span></div></td><td class="schedule-empty"></td><td><div class="schedule-card" style="--schedule-color: #b68c39"><strong>Guardia</strong></div></td><td><div class="schedule-card" style="--schedule-color: #318e99"><strong>4.º ESO A-B-C-D-E</strong><span>Digitalización</span></div></td></tr>
+            <tr><th scope="row">13:45–14:45</th><td><div class="schedule-card" style="--schedule-color: #799451"><strong>1.º BACH A-B-C</strong><span>Creación Digital y Pensamiento Computacional</span></div></td><td><div class="schedule-card" style="--schedule-color: #318e99"><strong>4.º ESO A-B-C-D-E</strong><span>Digitalización</span></div></td><td><div class="schedule-card" style="--schedule-color: #379c85"><strong>2.º ESO D-E</strong><span>Informática Básica</span></div></td><td><div class="schedule-card" style="--schedule-color: #8b72b5"><strong>1.º ESO A</strong><span>Computación y Robótica</span></div></td><td><div class="schedule-card" style="--schedule-color: #b68c39"><strong>Guardia</strong></div></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Buscador directo de Google en nueva pestaña -->
-    <form class="google-search" role="search" aria-label="Búsqueda en Google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
-      <input type="search" name="q" placeholder="Buscar en Google…" aria-label="Buscar en Google" required>
-      <button type="submit">Buscar</button>
-    </form>
-
-    <!-- Dos columnas superiores: accesos rápidos filtrables y cuentas atrás -->
-    <div class="columns">
-      <section>
-        <div class="bar">
-          <h2>Accesos rápidos</h2>
-          <input type="search" id="search" placeholder="Buscar una herramienta…" aria-label="Buscar una herramienta">
-        </div>
-        <div id="apps"></div>
-      </section>
-
-      <section>
-        <div class="bar">
-          <h2>Cuentas atrás</h2>
-          <button data-new="dates">+ Añadir fecha</button>
-        </div>
-        <div id="dates"></div>
-      </section>
-    </div>
-
-    <!-- Sección inferior: agenda y pendientes con acciones para borrar seleccionadas o vaciar todo -->
-    <section>
-      <div class="bar">
-        <h2>Agenda y pendientes</h2>
-        <div class="actions">
-          <button id="delete-selected" type="button">Borrar seleccionadas</button>
-          <button id="clear-tasks" type="button">Borrar todo</button>
-          <button data-new="tasks">+ Añadir tarea</button>
-        </div>
+    <div id="correcciones" class="view-panel" hidden>
+      <h1>Horario de correcciones</h1>
+      <p class="schedule-summary">9 grupos · 7 bloques de asignatura y nivel · Fin de semana libre</p>
+      <div class="schedule-scroll" role="region" aria-label="Calendario semanal de correcciones" tabindex="0">
+        <table class="schedule-table" aria-label="Calendario semanal de correcciones">
+          <thead><tr><th scope="col">Lunes</th><th scope="col">Martes</th><th scope="col">Miércoles</th><th scope="col">Jueves</th><th scope="col">Viernes</th></tr></thead>
+          <tbody>
+            <tr><td><div class="schedule-card" style="--schedule-color: #8b72b5"><strong>1.º ESO A</strong><span>Computación y Robótica</span></div></td><td><div class="schedule-card" style="--schedule-color: #cf686a"><strong>2.º ESO A-B-C</strong><span>Informática Básica</span></div></td><td><div class="schedule-card" style="--schedule-color: #5279c9"><strong>1.º ESO B-C</strong><span>Informática Básica</span></div></td><td><div class="schedule-card" style="--schedule-color: #799451"><strong>1.º BACH A-B-C</strong><span>Creación Digital y Pensamiento Computacional</span></div></td><td><div class="schedule-card" style="--schedule-color: #bd7845"><strong>3.º ESO E-F-G</strong><span>Computación y Robótica</span></div></td></tr>
+            <tr><td><div class="schedule-card" style="--schedule-color: #c34c94"><strong>1.º ESO D-E-F</strong><span>Computación y Robótica</span></div></td><td><div class="schedule-card" style="--schedule-color: #379c85"><strong>2.º ESO D-E</strong><span>Informática Básica</span></div></td><td><div class="schedule-card" style="--schedule-color: #778691"><strong>Reentregas</strong><span>Pendientes e imprevistos</span></div></td><td><div class="schedule-card" style="--schedule-color: #c56b54"><strong>2.º BACH A-B-C</strong><span>Informática Universitaria</span></div></td><td><div class="schedule-card" style="--schedule-color: #318e99"><strong>4.º ESO A-B-C-D-E</strong><span>Digitalización</span></div></td></tr>
+            <tr><td class="schedule-note"><strong>2 grupos</strong><br>Semana anterior</td><td class="schedule-note"><strong>2 grupos</strong><br>Semana anterior</td><td class="schedule-note"><strong>1 grupo</strong><br>Semana anterior</td><td class="schedule-note"><strong>2 grupos</strong><br>Semana actual</td><td class="schedule-note"><strong>2 grupos</strong><br>Semana actual</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div id="tasks"></div>
-    </section>
-
-    <!-- Región de anuncios de estado (por ejemplo, errores de almacenamiento) -->
-    <p id="status" role="status"></p>
+    </div>
   </main>
 
   <!-- Versión actual del escritorio -->
-  <footer>v0.1.0-dev.11</footer>
+  <footer>v0.1.0-dev.12</footer>
 
   <!-- Diálogo modal para crear o editar tareas y cuentas atrás -->
   <dialog id="editor">
